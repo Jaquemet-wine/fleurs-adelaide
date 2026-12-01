@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-roi: #1f3bb3;
+  --color-roi-dark: #142a85;
+  --color-roi-light: #dfe5ff;
+  --color-fuchsia: #d6177f;
+  --color-rose: #ff8fc7;
+  --color-rose-light: #ffe3f1;
+  --color-orange: #ff7a1a;
+  --color-orange-light: #ffe6d2;
+  --color-soleil: #ffc21a;
+  --color-soleil-light: #fff1c7;
+  --color-violet: #7b3fc4;
+  --color-violet-light: #ece2fa;
+  --color-feuille: #2e9e5b;
+  --color-feuille-light: #dcf3e5;
+  --color-creme: #fff8ee;
+  --color-encre: #1b1a3a;
+  --color-gris: #5b5872;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-creme);
+  color: var(--color-encre);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-soleil);
+  outline-offset: 2px;
+}
+
+}
+
+@layer components {
+/* ---------- Formes artistiques ---------- */
+.shape-petal {
+  border-radius: 62% 38% 55% 45% / 48% 60% 40% 52%;
+}
+.shape-petal-2 {
+  border-radius: 40% 60% 35% 65% / 55% 40% 60% 45%;
+}
+.shape-arch {
+  border-radius: 999px 999px 28px 28px;
+}
+.shape-arch-down {
+  border-radius: 28px 28px 999px 999px;
+}
+.shape-leaf {
+  border-radius: 0 80% 0 80%;
+}
+.shape-pill {
+  border-radius: 999px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-roi {
+  background: var(--color-roi);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--color-encre);
+}
+.btn-roi:hover {
+  background: var(--color-roi-dark);
+}
+.btn-fuchsia {
+  background: var(--color-fuchsia);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--color-encre);
+}
+.btn-soleil {
+  background: var(--color-soleil);
+  color: var(--color-encre);
+  box-shadow: 4px 4px 0 var(--color-encre);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-encre);
+  border: 2px solid var(--color-encre);
+}
+.btn-ghost:hover {
+  background: var(--color-encre);
+  color: #fff;
+}
+.btn-sm {
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Formulaires ---------- */
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-encre);
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  color: var(--color-encre);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-roi);
+  box-shadow: 0 0 0 3px var(--color-roi-light);
+}
+textarea.input {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Puces de sélection */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-encre);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.chip:hover {
+  transform: translateY(-1px);
+}
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  background: var(--color-encre);
+  color: #fff;
+}
+
+.card-pop {
+  border: 2px solid var(--color-encre);
+  box-shadow: 6px 6px 0 var(--color-encre);
+}
+
+/* Animation douce des fleurs décoratives */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.sway {
+  animation: sway 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .spin-slow {
+    animation: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
+
+.marquee {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
 }

@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fleurs d'Adélaïde — site de la boutique
 
-## Getting Started
+Site d'Elisabeth Ramé, fleuriste événementiel en Bretagne : boutique en ligne, configurateur de bouquet avec visuel généré, devis événements, panier, paiement (carte ou espèces au retrait) et espace de gestion.
 
-First, run the development server:
+**Stack** : Next.js 16 (App Router) · Tailwind CSS 4 · Supabase (Postgres + stockage + connexion) · Stripe Checkout · Vercel AI Gateway (images) · Resend (e-mails, facultatif).
+
+## Ce qu'il y a dedans
+
+| Page | Rôle |
+|---|---|
+| `/` | Accueil coloré, coups de cœur, accès aux 3 parcours |
+| `/boutique`, `/boutique/[slug]` | Créations à prix fixe, tailles, ajout au panier |
+| `/creer` | Configurateur en 9 étapes : occasion, pour qui, style et taille, fraîches/séchées, couleurs, fleurs, feuillage, finitions, visuel IA, petit mot, retrait. Affiche une **fourchette** de prix |
+| `/demande/[token]` | Suivi d'une composition perso : la cliente valide le prix confirmé, paie en ligne ou en espèces au retrait |
+| `/panier`, `/commande`, `/commande/[token]` | Panier, choix du créneau de retrait, paiement Stripe ou espèces, suivi |
+| `/mariages-evenements` | Offre mariage + formulaire de devis détaillé |
+| `/realisations`, `/a-propos`, `/contact` | Galerie, présentation, créneaux et formulaire de contact |
+| `/mentions-legales`, `/cgv`, `/confidentialite` | Modèles à compléter (éléments entre crochets) |
+| `/admin` | Espace Elisabeth : retraits du jour, commandes, compositions à chiffrer, devis/messages, produits + photos, fleurs disponibles, grille de prix, galerie, horaires et fermetures |
+
+### Le parcours « composition personnalisée »
+1. La cliente compose son bouquet et voit une fourchette (type × taille + supplément fleurs premium + finitions).
+2. Elle envoie la demande (rien n'est débité).
+3. Elisabeth fixe le prix définitif dans `/admin/demandes/…` → la cliente reçoit un e-mail avec le lien.
+4. La cliente valide : paiement en ligne (Stripe) ou espèces au retrait.
+
+## Mode démo
+Sans variables Supabase, le site s'affiche avec le **catalogue provisoire** (`src/data/catalogue.json`) et un bandeau « mode démonstration » ; les commandes ne sont pas enregistrées.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mise en ligne (≈ 30 min)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Supabase** : créer un projet, puis dans l'éditeur SQL exécuter dans l'ordre
+   `supabase/migrations/001_init.sql`, `supabase/migrations/002_storage.sql`, `supabase/seed.sql`.
+2. **Compte d'Elisabeth** : Supabase › Authentication › Users › *Add user* (e-mail + mot de passe), et mettre cet e-mail dans `ADMIN_EMAILS`.
+3. **Vercel** : importer le dépôt, renseigner les variables de `.env.example`, déployer.
+4. **Stripe** (paiement carte) : récupérer la clé secrète ; créer un webhook vers `https://<site>/api/stripe/webhook` sur l'événement `checkout.session.completed`, et copier son secret dans `STRIPE_WEBHOOK_SECRET`. Commencer en mode test (`sk_test_…`).
+5. **Visuels IA** : activer AI Gateway sur le projet Vercel (ou créer une clé `AI_GATEWAY_API_KEY`). Chaque image est facturée à l'usage : les limites `VISUAL_MAX_PER_DAY` (par visiteur) et `VISUAL_GLOBAL_MAX_PER_DAY` protègent le budget.
+6. **E-mails** (facultatif mais conseillé) : compte Resend + domaine vérifié (une fois le nom de domaine acheté), puis `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_EMAIL`.
+7. **Nom de domaine** : l'ajouter dans Vercel › Domains et mettre à jour `NEXT_PUBLIC_SITE_URL`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Remplacer le contenu provisoire
+- **Produits et photos** : `/admin/produits` (une photo remplace automatiquement l'illustration).
+- **Fleurs de saison** : `/admin/catalogue` (bouton « Marquer indisponible »).
+- **Prix du configurateur** : `/admin/compositions`.
+- **Adresse, téléphone, créneaux, fermetures, texte « À propos »** : `/admin/reglages`.
+- **Mentions légales / CGV** : compléter les crochets dans `src/app/(site)/mentions-legales` et `src/app/(site)/cgv`, puis faire relire.
 
-## Learn More
+Pour régénérer `supabase/seed.sql` après modification du catalogue JSON : `node scripts/generate-seed.mjs`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Sécurité
+- Toutes les lectures/écritures passent par le serveur avec la clé `service_role` (jamais envoyée au navigateur) ; RLS est activé sans politique publique.
+- Les prix sont recalculés côté serveur (panier et fourchette).
+- Chaque page et action de `/admin` vérifie la session et la liste `ADMIN_EMAILS`.
