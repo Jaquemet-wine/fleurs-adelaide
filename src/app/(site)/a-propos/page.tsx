@@ -15,7 +15,7 @@ export default async function AboutPage() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="photo-frame aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[36px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SCENES.atelier} alt="Fleuriste composant un bouquet à l'atelier (photo d'illustration)" className="h-full w-full object-cover" />
+            <img src={SCENES.atelier} alt="Panier de lys orange composé à l'atelier" className="h-full w-full object-cover" />
           </div>
         </div>
         <div>

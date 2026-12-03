@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getProducts } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
-import { SCENES, pexels } from "@/lib/images";
+import { SCENES } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -48,13 +48,13 @@ export default async function HomePage() {
 
           <div className="relative mx-auto grid h-[460px] w-full max-w-[560px] grid-cols-[1.25fr_1fr] gap-4 sm:h-[560px]">
             <div className="row-span-2 overflow-hidden rounded-t-[999px] rounded-b-[32px]">
-              <Photo src={SCENES.heroMain} alt="Bouquets colorés à l'atelier" />
+              <Photo src={SCENES.heroMain} alt="Grand bouquet d'hortensias par Fleurs d'Adélaïde" />
             </div>
             <div className="overflow-hidden rounded-[32px] rounded-tr-[120px]">
-              <Photo src={SCENES.heroSide} alt="Bouquet bleu et eucalyptus" />
+              <Photo src={SCENES.heroSide} alt="Composition bleue et blanche sur colonne dorée" />
             </div>
             <div className="overflow-hidden rounded-[32px] rounded-bl-[120px]">
-              <Photo src={SCENES.heroSmall} alt="Bouquet de mariée rouge et orange" />
+              <Photo src={SCENES.heroSmall} alt="Bouquet de mariée aux pivoines" />
             </div>
             <div className="absolute -bottom-6 -left-4 rotate-[-6deg] rounded-2xl bg-soleil px-5 py-3 font-display text-2xl text-encre shadow-xl sm:-left-10">
               Fait main, <span className="italic">sur commande</span>
@@ -84,8 +84,8 @@ export default async function HomePage() {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { href: "/boutique", title: "La boutique", text: "Des créations prêtes à commander, payées en ligne ou au retrait.", img: pexels(36828044, 800), tint: "from-roi/90" },
-            { href: "/creer", title: "Composer mon bouquet", text: "Fleurs, feuillages, couleurs, emballage : vous choisissez tout.", img: pexels(37222812, 800), tint: "from-fuchsia/90" },
+            { href: "/boutique", title: "La boutique", text: "Des créations prêtes à commander, payées en ligne ou au retrait.", img: SCENES.boutique, tint: "from-roi/90" },
+            { href: "/creer", title: "Composer mon bouquet", text: "Fleurs, feuillages, couleurs, emballage : vous choisissez tout.", img: SCENES.atelier, tint: "from-fuchsia/90" },
             { href: "/mariages-evenements", title: "Mariages & événements", text: "Un devis sur mesure pour fleurir le jour J.", img: SCENES.reception, tint: "from-orange/90" },
           ].map((d, i) => (
             <Link
@@ -131,7 +131,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
           <div className="relative mx-auto w-full max-w-md lg:order-2">
             <div className="aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[40px] shadow-2xl">
-              <Photo src={SCENES.configurateur} alt="Bouquet coloré composé sur mesure" />
+              <Photo src={SCENES.configurateur} alt="Bouquet de roses orange et germinis" />
             </div>
             <div className="absolute -bottom-5 -left-5 rounded-2xl bg-white px-5 py-4 text-encre shadow-xl">
               <p className="eyebrow text-gris">Fourchette indicative</p>
@@ -163,7 +163,7 @@ export default async function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="grid grid-cols-2 gap-4">
             <div className="aspect-[3/4] overflow-hidden rounded-[28px] rounded-tl-[140px]">
-              <Photo src={SCENES.mariee} alt="Bouquet de mariée coloré" />
+              <Photo src={SCENES.mariee} alt="Bouquet de mariée blanc et rose" />
             </div>
             <div className="mt-16 aspect-[3/4] overflow-hidden rounded-[28px] rounded-br-[140px]">
               <Photo src={SCENES.table} alt="Centre de table de mariage" />

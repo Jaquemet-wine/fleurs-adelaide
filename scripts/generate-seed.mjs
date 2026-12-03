@@ -11,7 +11,7 @@ const json = (o) => `${q(JSON.stringify(o))}::jsonb`;
 let sql = "-- Catalogue PROVISOIRE (généré par scripts/generate-seed.mjs)\n\n";
 
 data.products.forEach((p) => {
-  sql += `insert into products (slug,name,category,description,sizes,palette,image_url,is_featured,sort) values (${q(p.slug)},${q(p.name)},${q(p.category)},${q(p.description)},${json(p.sizes)},${arr(p.palette)},${px(p.photo, 900)},${p.featured},${p.sort}) on conflict (slug) do nothing;\n`;
+  sql += `insert into products (slug,name,category,description,sizes,palette,image_url,is_featured,sort) values (${q(p.slug)},${q(p.name)},${q(p.category)},${q(p.description)},${json(p.sizes)},${arr(p.palette)},${p.image ? q(p.image) : px(p.photo, 900)},${p.featured},${p.sort}) on conflict (slug) do nothing;\n`;
 });
 sql += "\n";
 data.catalog_items.forEach((c, i) => {
@@ -20,6 +20,9 @@ data.catalog_items.forEach((c, i) => {
 sql += "\n";
 data.composition_types.forEach((t, i) => {
   sql += `insert into composition_types (slug,name,description,nature,sizes,sort) values (${q(t.slug)},${q(t.name)},${q(t.description)},${q(t.nature)},${json(t.sizes)},${i}) on conflict (slug) do nothing;\n`;
+});
+(data.gallery ?? []).forEach(([file, caption], i) => {
+  sql += `insert into gallery_items (image_url,caption,sort) values (${q(`/photos/${file}.jpg`)},${q(caption)},${i});\n`;
 });
 const s = data.settings;
 sql += `\ninsert into settings (id,pickup_address,pickup_info,phone,contact_email,opening,closures,lead_days_shop,lead_days_custom,premium_flower_cents,about_text) values (1,${q(s.pickup_address)},${q(s.pickup_info)},${q(s.phone)},${q(s.contact_email)},${json(s.opening)},'{}',${s.lead_days_shop},${s.lead_days_custom},${s.premium_flower_cents},${q(s.about_text)}) on conflict (id) do nothing;\n`;

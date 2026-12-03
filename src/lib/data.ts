@@ -17,7 +17,7 @@ const demoProducts: Product[] = catalogue.products.map((p) => ({
   description: p.description,
   sizes: p.sizes,
   palette: p.palette,
-  image_url: p.photo ? pexels(p.photo) : null,
+  image_url: (p as { image?: string }).image ?? ((p as { photo?: number }).photo ? pexels((p as { photo?: number }).photo!) : null),
   images: [],
   is_active: true,
   is_featured: p.featured,
@@ -94,8 +94,15 @@ export async function getSettings(): Promise<Settings> {
   return { ...demoSettings, ...(data as Partial<Settings>), closures: (data.closures ?? []) as string[] };
 }
 
+const demoGallery: GalleryItem[] = (catalogue.gallery as [string, string][]).map(([file, caption], i) => ({
+  id: `demo-gallery-${i}`,
+  image_url: `/photos/${file}.jpg`,
+  caption,
+  sort: i,
+}));
+
 export async function getGallery(): Promise<GalleryItem[]> {
-  if (DEMO()) return [];
+  if (DEMO()) return demoGallery;
   const { data, error } = await db().from("gallery_items").select("*").order("sort").order("created_at", { ascending: false });
   if (error) throw error;
   return data as GalleryItem[];

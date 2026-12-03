@@ -44,7 +44,7 @@ export function Footer() {
         </nav>
       </div>
       <p className="border-t border-white/15 px-6 py-5 text-center text-sm text-white/55">
-        © {SITE.name} · Photos d&apos;illustration provisoires : Pexels
+        © {SITE.name} · Photos : Fleurs d&apos;Adélaïde (et quelques illustrations Pexels)
       </p>
     </footer>
   );

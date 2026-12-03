@@ -27,7 +27,8 @@
    ],
    "featured": true,
    "sort": 1,
-   "photo": 12272327
+   "photo": 12272327,
+   "image": "/photos/bouquet-jaune-orange.jpg"
   },
   {
    "slug": "bouquet-bleu-roi",
@@ -55,7 +56,8 @@
    ],
    "featured": true,
    "sort": 2,
-   "photo": 36828044
+   "photo": 36828044,
+   "image": "/photos/bleu-blanc-colonne.jpg"
   },
   {
    "slug": "bouquet-fuchsia",
@@ -83,7 +85,8 @@
    ],
    "featured": true,
    "sort": 3,
-   "photo": 8416954
+   "photo": 8416954,
+   "image": "/photos/bouquet-roses-alstroemeres.jpg"
   },
   {
    "slug": "surprise-de-la-fleuriste",
@@ -111,7 +114,8 @@
    ],
    "featured": false,
    "sort": 4,
-   "photo": 37222812
+   "photo": 37222812,
+   "image": "/photos/bouquet-roses-orange.jpg"
   },
   {
    "slug": "bouquet-seche-pampa",
@@ -135,7 +139,8 @@
    ],
    "featured": true,
    "sort": 5,
-   "photo": 38492297
+   "photo": 38492297,
+   "image": "/photos/seche-jaune-vase.jpg"
   },
   {
    "slug": "mini-bouquet-seche",
@@ -155,7 +160,8 @@
    ],
    "featured": false,
    "sort": 6,
-   "photo": 7689201
+   "photo": 7689201,
+   "image": "/photos/seche-bleu-orange.jpg"
   },
   {
    "slug": "couronne-sechee",
@@ -179,7 +185,8 @@
    ],
    "featured": false,
    "sort": 7,
-   "photo": 6232495
+   "photo": 6232495,
+   "image": "/photos/couronne-sechee-bordeaux.jpg"
   },
   {
    "slug": "cloche-fleurie",
@@ -199,7 +206,8 @@
    ],
    "featured": false,
    "sort": 8,
-   "photo": 15575099
+   "photo": 15575099,
+   "image": "/photos/cloche-rose-rouge.jpg"
   },
   {
    "slug": "boutonniere",
@@ -223,7 +231,8 @@
    ],
    "featured": false,
    "sort": 9,
-   "photo": 35495411
+   "photo": 35495411,
+   "image": "/photos/boutonniere.jpg"
   },
   {
    "slug": "bracelet-de-fleurs",
@@ -267,7 +276,8 @@
    ],
    "featured": true,
    "sort": 11,
-   "photo": 1591154
+   "photo": 1591154,
+   "image": "/photos/fleurs-cheveux.jpg"
   },
   {
    "slug": "decoration-voiture",
@@ -291,7 +301,8 @@
    ],
    "featured": true,
    "sort": 12,
-   "photo": 37828110
+   "photo": 37828110,
+   "image": "/photos/voiture-capot.jpg"
   },
   {
    "slug": "centre-de-table",
@@ -315,7 +326,8 @@
    ],
    "featured": false,
    "sort": 13,
-   "photo": 32854445
+   "photo": 32854445,
+   "image": "/photos/centre-table-tulipes.jpg"
   },
   {
    "slug": "bougie-parfumee",
@@ -364,6 +376,98 @@
    "featured": false,
    "sort": 15,
    "photo": 31687846
+  },
+  {
+   "slug": "panier-fleuri",
+   "name": "Panier fleuri",
+   "category": "bouquets",
+   "description": "Une composition généreuse piquée dans un panier, prête à poser : pas besoin de vase. Couleurs au choix sur demande.",
+   "sizes": [
+    {
+     "label": "Moyen",
+     "price_cents": 4500
+    },
+    {
+     "label": "Grand",
+     "price_cents": 6500
+    }
+   ],
+   "palette": [
+    "#FF5C1A",
+    "#FFFFFF",
+    "#11845B"
+   ],
+   "featured": true,
+   "sort": 4,
+   "image": "/photos/panier-lys-orange.jpg"
+  },
+  {
+   "slug": "coeur-de-roses",
+   "name": "Cœur de roses",
+   "category": "bouquets",
+   "description": "Roses rouges, lisianthus blancs et eucalyptus en forme de cœur. Pour la Saint-Valentin, un anniversaire de mariage ou un grand je t'aime.",
+   "sizes": [
+    {
+     "label": "Moyen",
+     "price_cents": 7900
+    },
+    {
+     "label": "Grand",
+     "price_cents": 11900
+    }
+   ],
+   "palette": [
+    "#C8102E",
+    "#FFFFFF",
+    "#11845B"
+   ],
+   "featured": false,
+   "sort": 5,
+   "image": "/photos/coeur-roses-rouges.jpg"
+  },
+  {
+   "slug": "bouquet-champetre-ensoleille",
+   "name": "Bouquet champêtre ensoleillé",
+   "category": "bouquets",
+   "description": "Germinis, chrysanthèmes jaunes et gypsophile, noués à la main dans un esprit libre et lumineux.",
+   "sizes": [
+    {
+     "label": "Petit",
+     "price_cents": 3200
+    },
+    {
+     "label": "Moyen",
+     "price_cents": 4500
+    }
+   ],
+   "palette": [
+    "#FFC400",
+    "#FF5C1A",
+    "#FFFFFF"
+   ],
+   "featured": false,
+   "sort": 6,
+   "image": "/photos/bouquet-champetre-jaune.jpg"
+  },
+  {
+   "slug": "composition-de-fete",
+   "name": "Composition de fête",
+   "category": "deco",
+   "description": "Composition de table en fleurs séchées et bougies, sur rondin de bois. Idéale pour les fêtes de fin d'année.",
+   "sizes": [
+    {
+     "label": "Unique",
+     "price_cents": 4900
+    }
+   ],
+   "palette": [
+    "#C8102E",
+    "#FFC400",
+    "#11845B"
+   ],
+   "featured": false,
+   "sort": 16,
+   "image": "/photos/noel-bougies.jpg"
   }
  ],
  "catalog_items": [
@@ -1157,5 +1261,91 @@
   "premium_flower_cents": 800,
   "about_text": "Je suis Elisabeth, fleuriste événementiel en Bretagne. Je compose des bouquets et des décors en fleurs fraîches et séchées pour les mariages, les fêtes et tous les moments qui comptent. Chaque création est faite à la main, sur commande."
  },
- "_photos": "Photos provisoires Pexels (licence Pexels : usage libre, attribution non obligatoire). 'photo' = identifiant Pexels."
+ "_photos": "Photos provisoires Pexels (licence Pexels : usage libre, attribution non obligatoire). 'photo' = identifiant Pexels.",
+ "gallery": [
+  [
+   "mariee-blanc-rose",
+   "Bouquet de mariée blanc et rose poudré"
+  ],
+  [
+   "coccinelle-bleue",
+   "La Coccinelle des mariés fleurie"
+  ],
+  [
+   "eglise-bancs",
+   "Bouts de bancs pour une cérémonie à l'église"
+  ],
+  [
+   "grand-bouquet-hortensia",
+   "Grand bouquet d'hortensias et de fleurs des champs"
+  ],
+  [
+   "voiture-capot",
+   "Décoration de capot pour un mariage"
+  ],
+  [
+   "bleu-blanc-rouge",
+   "Composition bleu, blanc, rouge"
+  ],
+  [
+   "mariee-pivoines",
+   "Bouquet de mariée aux pivoines"
+  ],
+  [
+   "couronne-immortelles",
+   "Couronne d'immortelles et de lagurus"
+  ],
+  [
+   "seche-bleu-orange",
+   "Bouquet séché bleu et orange"
+  ],
+  [
+   "bouquet-roses-orange",
+   "Roses orange, germinis et lavande"
+  ],
+  [
+   "centre-table-tulipes",
+   "Centre de table aux tulipes"
+  ],
+  [
+   "mariee-blanc",
+   "Bouquet de mariée tout blanc"
+  ],
+  [
+   "panier-lys-orange",
+   "Panier de lys orange"
+  ],
+  [
+   "coeur-roses-rouges",
+   "Cœur de roses rouges"
+  ],
+  [
+   "composition-automne",
+   "Composition d'automne"
+  ],
+  [
+   "tulipes-blanches-caisse",
+   "Tulipes blanches dans une caisse en bois"
+  ],
+  [
+   "lys-rouge-blanc",
+   "Lys, roses et cœur pour la Saint-Valentin"
+  ],
+  [
+   "table-noel",
+   "Table de Noël"
+  ],
+  [
+   "tulipes-roses",
+   "Tulipes roses et gypsophile"
+  ],
+  [
+   "cloche-rose-rouge",
+   "Rose éternelle sous cloche"
+  ],
+  [
+   "seche-jaune-vase",
+   "Bouquet séché jaune et orange"
+  ]
+ ]
 }
