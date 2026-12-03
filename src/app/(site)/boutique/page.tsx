@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { getProducts } from "@/lib/data";
 import { CATEGORIES, type Category } from "@/lib/types";
 import { ProductCard } from "@/components/ProductCard";
-import { Sparkle } from "@/components/Deco";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Boutique" };
@@ -17,8 +16,8 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div className="relative">
-        <Sparkle className="sway absolute -top-2 right-4 h-12 w-12" color="#FF7A1A" />
-        <h1 className="text-5xl font-black sm:text-6xl">
+        <p className="eyebrow text-fuchsia">Commande en ligne · retrait à l&apos;atelier</p>
+        <h1 className="mt-3 text-6xl sm:text-7xl">
           La <span className="text-roi italic">boutique</span>
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-gris">
@@ -54,9 +53,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         </div>
       )}
 
-      <div className="card-pop mt-20 flex flex-wrap items-center justify-between gap-6 rounded-[40px] bg-roi p-8 text-white sm:p-12">
+      <div className="mt-24 flex flex-wrap items-center justify-between gap-6 rounded-[40px] bg-nuit p-8 text-white sm:p-14">
         <div>
-          <h2 className="text-3xl font-black">Vous ne trouvez pas votre bonheur ?</h2>
+          <h2 className="text-4xl sm:text-5xl">Vous ne trouvez pas <span className="text-rose italic">votre bonheur</span> ?</h2>
           <p className="mt-2 text-lg opacity-90">Composez votre propre bouquet, fleur par fleur.</p>
         </div>
         <Link href="/creer" className="btn btn-soleil">

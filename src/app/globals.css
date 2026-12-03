@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-roi: #1f3bb3;
-  --color-roi-dark: #142a85;
-  --color-roi-light: #dfe5ff;
-  --color-fuchsia: #d6177f;
-  --color-rose: #ff8fc7;
-  --color-rose-light: #ffe3f1;
-  --color-orange: #ff7a1a;
-  --color-orange-light: #ffe6d2;
-  --color-soleil: #ffc21a;
-  --color-soleil-light: #fff1c7;
-  --color-violet: #7b3fc4;
-  --color-violet-light: #ece2fa;
-  --color-feuille: #2e9e5b;
-  --color-feuille-light: #dcf3e5;
-  --color-creme: #fff8ee;
-  --color-encre: #1b1a3a;
-  --color-gris: #5b5872;
+  --color-roi: #2135d4;
+  --color-roi-dark: #16249a;
+  --color-roi-light: #e6e9ff;
+  --color-fuchsia: #e8177d;
+  --color-rose: #ff7ab8;
+  --color-rose-light: #ffe4f0;
+  --color-orange: #ff5c1a;
+  --color-orange-light: #ffe7da;
+  --color-soleil: #ffc400;
+  --color-soleil-light: #fff3c4;
+  --color-violet: #6a2fd6;
+  --color-violet-light: #eee6ff;
+  --color-feuille: #11845b;
+  --color-feuille-light: #dff5ea;
+  --color-creme: #ffffff;
+  --color-nuit: #0d1130;
+  --color-encre: #0d1130;
+  --color-gris: #5c5f78;
+  --color-ligne: #e4e5ee;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
 }
 
 @layer base {
@@ -40,8 +42,9 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  letter-spacing: -0.01em;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 :focus-visible {
@@ -81,13 +84,14 @@ h3,
   min-height: 48px;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
   text-decoration: none;
 }
 .btn:hover {
-  transform: translateY(-2px) rotate(-1deg);
+  transform: translateY(-2px);
 }
 .btn:disabled {
   opacity: 0.5;
@@ -97,7 +101,7 @@ h3,
 .btn-roi {
   background: var(--color-roi);
   color: #fff;
-  box-shadow: 4px 4px 0 var(--color-encre);
+  box-shadow: 0 10px 24px -10px rgb(33 53 212 / 0.7);
 }
 .btn-roi:hover {
   background: var(--color-roi-dark);
@@ -105,17 +109,17 @@ h3,
 .btn-fuchsia {
   background: var(--color-fuchsia);
   color: #fff;
-  box-shadow: 4px 4px 0 var(--color-encre);
+  box-shadow: 0 10px 24px -10px rgb(232 23 125 / 0.7);
 }
 .btn-soleil {
   background: var(--color-soleil);
   color: var(--color-encre);
-  box-shadow: 4px 4px 0 var(--color-encre);
+  box-shadow: 0 10px 24px -10px rgb(255 196 0 / 0.8);
 }
 .btn-ghost {
   background: transparent;
   color: var(--color-encre);
-  border: 2px solid var(--color-encre);
+  border: 1.5px solid currentColor;
 }
 .btn-ghost:hover {
   background: var(--color-encre);
@@ -138,7 +142,7 @@ h3,
   width: 100%;
   min-height: 48px;
   padding: 0.7rem 1rem;
-  border: 2px solid var(--color-encre);
+  border: 1.5px solid var(--color-ligne);
   border-radius: 14px;
   background: #fff;
   font: inherit;
@@ -162,25 +166,38 @@ textarea.input {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.5rem 1rem;
-  border: 2px solid var(--color-encre);
+  border: 1.5px solid var(--color-ligne);
   border-radius: 999px;
   background: #fff;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.12s ease;
 }
 .chip:hover {
   transform: translateY(-1px);
 }
+.chip:hover {
+  border-color: var(--color-encre);
+}
 .chip[aria-pressed="true"],
 .chip[aria-checked="true"] {
-  background: var(--color-encre);
+  background: var(--color-roi);
+  border-color: var(--color-roi);
   color: #fff;
 }
 
 .card-pop {
-  border: 2px solid var(--color-encre);
-  box-shadow: 6px 6px 0 var(--color-encre);
+  border: 1px solid var(--color-ligne);
+  box-shadow: 0 24px 60px -30px rgb(13 17 48 / 0.35);
+}
+.photo-frame {
+  box-shadow: 0 30px 70px -35px rgb(13 17 48 / 0.55);
+}
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* Animation douce des fleurs décoratives */

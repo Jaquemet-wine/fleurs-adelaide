@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DEMO, getCatalog, getCompositionTypes, getSettings } from "@/lib/data";
 import { availableDates, slotsFor } from "@/lib/slots";
 import { Configurator } from "./Configurator";
-import { Sparkle } from "@/components/Deco";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -17,9 +16,9 @@ export default async function CreatePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="relative max-w-3xl">
-        <Sparkle className="sway absolute -top-4 -right-10 hidden h-14 w-14 sm:block" color="#FFC21A" />
-        <h1 className="text-5xl leading-none font-black sm:text-6xl">
-          Créer <span className="text-fuchsia italic">mon</span> bouquet
+        <p className="eyebrow text-roi">Le configurateur</p>
+        <h1 className="mt-3 text-6xl leading-none sm:text-7xl">
+          Créer <span className="text-fuchsia italic">mon bouquet</span>
         </h1>
         <p className="mt-4 text-lg text-gris">
           Choisissez tout, fleur par fleur. Vous obtenez une fourchette de prix et un visuel d&apos;inspiration ; Elisabeth vous confirme ensuite le prix

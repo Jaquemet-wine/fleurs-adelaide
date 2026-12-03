@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, locale: "fr_FR", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#1F3BB3" };
+export const viewport: Viewport = { themeColor: "#0D1130" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Outfit:wght@300..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&display=swap"
         />
       </head>
       <body className="min-h-screen">{children}</body>

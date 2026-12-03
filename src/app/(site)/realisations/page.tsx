@@ -14,7 +14,7 @@ export default async function GalleryPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <h1 className="text-5xl font-black sm:text-6xl">
+      <h1 className="text-6xl sm:text-7xl">
         Les <span className="text-orange italic">réalisations</span>
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-gris">Mariages, fêtes, bouquets du quotidien : un aperçu de ce qui sort de l&apos;atelier.</p>
@@ -39,7 +39,7 @@ export default async function GalleryPage() {
         ))}
       </div>
 
-      <div className="card-pop mt-16 rounded-[40px] bg-fuchsia p-8 text-white sm:p-12">
+      <div className="mt-16 rounded-[40px] bg-fuchsia p-8 text-white sm:p-14">
         <h2 className="text-3xl font-black">Encore plus de fleurs sur Instagram</h2>
         <p className="mt-2 text-lg opacity-90">Les créations de la semaine, les coulisses de l&apos;atelier et les mariages de la saison.</p>
         <a href={SITE.instagram} className="btn btn-soleil mt-6" target="_blank" rel="noopener noreferrer">

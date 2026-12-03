@@ -31,7 +31,7 @@ export default async function GalleryAdmin() {
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((g) => (
-            <li key={g.id} className="overflow-hidden rounded-[20px] border-2 border-encre bg-white">
+            <li key={g.id} className="overflow-hidden rounded-[20px] border border-ligne bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={g.image_url} alt={g.caption} className="aspect-square w-full object-cover" />
               <div className="flex items-center justify-between gap-2 p-2 text-sm">

@@ -50,7 +50,7 @@ export default async function RequestPage({
         )}
 
         {r.status === "prix_confirme" && r.final_cents && (
-          <div className="mt-8 rounded-[28px] border-2 border-encre bg-soleil p-6">
+          <div className="mt-8 rounded-[28px] border border-ligne bg-soleil p-6">
             <p className="text-sm font-bold tracking-widest uppercase">Prix confirmé par Elisabeth</p>
             <p className="font-display text-5xl font-black">{euros(r.final_cents)}</p>
             {r.florist_note && <p className="mt-3 rounded-2xl bg-white p-4 whitespace-pre-line">« {r.florist_note} »</p>}
@@ -76,7 +76,7 @@ export default async function RequestPage({
         )}
 
         <div className="mt-8 grid gap-8 md:grid-cols-[240px_1fr]">
-          <div className="shape-arch aspect-[3/4] overflow-hidden border-2 border-encre">
+          <div className="shape-arch aspect-[3/4] overflow-hidden border border-ligne">
             {r.visual_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={r.visual_url} alt="Visuel d'inspiration de votre composition" className="h-full w-full object-cover" />

@@ -28,7 +28,7 @@ export default async function RequestsAdmin({ searchParams }: { searchParams: Pr
       <ul className="grid gap-3">
         {list.map((r) => (
           <li key={r.id}>
-            <Link href={`/admin/demandes/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border-2 border-encre bg-white p-4 hover:bg-rose-light">
+            <Link href={`/admin/demandes/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-ligne bg-white p-4 hover:bg-rose-light">
               <div>
                 <p className="font-bold">
                   n°{r.number} · {r.customer_name} · {r.composition_type} ({r.composition_size})

@@ -31,8 +31,8 @@ export default async function ProductsAdmin() {
             <ul className="grid gap-3 sm:grid-cols-2">
               {list.map((p) => (
                 <li key={p.id}>
-                  <Link href={`/admin/produits/${p.id}`} className="flex items-center gap-4 rounded-[20px] border-2 border-encre bg-white p-3 hover:bg-rose-light">
-                    <div className="h-16 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-encre">
+                  <Link href={`/admin/produits/${p.id}`} className="flex items-center gap-4 rounded-[20px] border border-ligne bg-white p-3 hover:bg-rose-light">
+                    <div className="h-16 w-14 shrink-0 overflow-hidden rounded-xl border border-ligne">
                       <ProductVisual product={p} />
                     </div>
                     <div className="min-w-0">

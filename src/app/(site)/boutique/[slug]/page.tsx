@@ -5,7 +5,6 @@ import { getProduct, getSettings } from "@/lib/data";
 import { CATEGORIES } from "@/lib/types";
 import { ProductVisual } from "@/components/ProductCard";
 import { AddToCart } from "@/components/cart/AddToCart";
-import { Bloom } from "@/components/Deco";
 
 export const dynamic = "force-dynamic";
 
@@ -35,22 +34,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <div className="mt-6 grid gap-12 lg:grid-cols-2">
         <div className="relative">
-          <div className="card-pop shape-arch aspect-[4/5] overflow-hidden bg-white">
+          <div className="photo-frame aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[36px] bg-roi-light">
             <ProductVisual product={product} />
           </div>
           {product.images.length > 0 && (
             <div className="mt-4 grid grid-cols-4 gap-3">
               {product.images.map((src) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" className="aspect-square rounded-2xl border-2 border-encre object-cover" />
+                <img key={src} src={src} alt="" className="aspect-square rounded-2xl border border-ligne object-cover" />
               ))}
             </div>
           )}
-          <Bloom className="spin-slow absolute -right-6 -bottom-6 h-24 w-24" color={product.palette[0] ?? "#E0218A"} center="#FFC21A" />
         </div>
 
         <div>
-          <h1 className="text-4xl font-black sm:text-5xl">{product.name}</h1>
+          <h1 className="text-6xl sm:text-7xl">{product.name}</h1>
           <p className="mt-5 text-lg leading-relaxed text-gris">{product.description}</p>
 
           <AddToCart
@@ -58,7 +56,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             sizes={product.sizes}
           />
 
-          <div className="mt-10 grid gap-4 rounded-[28px] border-2 border-encre bg-white p-6">
+          <div className="mt-10 grid gap-4 rounded-[28px] border border-ligne bg-white p-6">
             <p>
               <strong>Retrait à l&apos;atelier</strong> à partir de {settings.lead_days_shop <= 1 ? "demain" : `J+${settings.lead_days_shop}`}, sur le créneau de votre choix.
             </p>

@@ -119,7 +119,7 @@ export function CheckoutForm({ dates, stripeEnabled, address, demo }: Props) {
               aria-checked={method === "carte"}
               disabled={!stripeEnabled}
               onClick={() => setMethod("carte")}
-              className={`rounded-[22px] border-2 border-encre p-5 text-left disabled:opacity-40 ${method === "carte" ? "bg-roi text-white" : "bg-creme"}`}
+              className={`rounded-[22px] border border-ligne p-5 text-left disabled:opacity-40 ${method === "carte" ? "bg-roi text-white" : "bg-creme"}`}
             >
               <span className="block text-lg font-bold">Carte bancaire, en ligne</span>
               <span className="text-sm opacity-85">{stripeEnabled ? "Paiement sécurisé par Stripe" : "Bientôt disponible"}</span>
@@ -129,7 +129,7 @@ export function CheckoutForm({ dates, stripeEnabled, address, demo }: Props) {
               role="radio"
               aria-checked={method === "especes"}
               onClick={() => setMethod("especes")}
-              className={`rounded-[22px] border-2 border-encre p-5 text-left ${method === "especes" ? "bg-roi text-white" : "bg-creme"}`}
+              className={`rounded-[22px] border border-ligne p-5 text-left ${method === "especes" ? "bg-roi text-white" : "bg-creme"}`}
             >
               <span className="block text-lg font-bold">Espèces, au retrait</span>
               <span className="text-sm opacity-85">Vous réglez à l&apos;atelier</span>

@@ -76,11 +76,11 @@ export default async function CatalogAdmin() {
             <h2 className="mb-3 text-2xl font-black">{k.label}</h2>
             <ul className="grid gap-2">
               {list.map((it) => (
-                <li key={it.id} className={`rounded-[18px] border-2 border-encre p-3 ${it.is_available ? "bg-white" : "bg-gray-100"}`}>
+                <li key={it.id} className={`rounded-[18px] border border-ligne p-3 ${it.is_available ? "bg-white" : "bg-gray-100"}`}>
                   <div className="flex flex-wrap items-center gap-3">
                     {it.image_url ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={it.image_url} alt="" className="h-10 w-10 rounded-full border-2 border-encre object-cover" />
+                      <img src={it.image_url} alt="" className="h-10 w-10 rounded-full border border-ligne object-cover" />
                     ) : (
                       <Bloom className="h-10 w-10" color={it.colors[0] ?? "#FFC21A"} center={it.colors[1] ?? "#FFF8EE"} />
                     )}
@@ -109,7 +109,7 @@ export default async function CatalogAdmin() {
                 </li>
               ))}
             </ul>
-            <details className="mt-3 rounded-[18px] border-2 border-dashed border-encre bg-creme p-4">
+            <details className="mt-3 rounded-[18px] border border-dashed border-ligne bg-creme p-4">
               <summary className="cursor-pointer font-bold">+ Ajouter ({k.label.toLowerCase()})</summary>
               <form action={saveCatalogItem.bind(null, null)} className="mt-3 grid gap-4">
                 <ItemFields kind={k.key} />

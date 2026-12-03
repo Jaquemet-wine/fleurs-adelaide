@@ -9,6 +9,7 @@ import { PALETTES, SWATCHES, hexOf } from "@/lib/colors";
 import { FlowerArt } from "@/components/FlowerArt";
 import { Bloom } from "@/components/Deco";
 import { submitCustomRequest, type CustomPayload } from "@/app/actions/requests";
+import { TYPE_PHOTOS } from "@/lib/images";
 
 type Props = {
   types: CompositionType[];
@@ -206,7 +207,7 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
                   disabled={i > maxStep}
                   onClick={() => go(i)}
                   aria-current={i === step ? "step" : undefined}
-                  className={`flex items-center gap-2 rounded-full border-2 border-encre px-3 py-1.5 text-sm font-semibold transition disabled:opacity-40 ${
+                  className={`flex items-center gap-2 rounded-full border border-ligne px-3 py-1.5 text-sm font-semibold transition disabled:opacity-40 ${
                     i === step ? "bg-roi text-white" : i < step ? "bg-soleil" : "bg-white"
                   }`}
                 >
@@ -280,13 +281,24 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
                         setTypeSlug(t.slug);
                         setSizeKey(t.sizes.length === 1 ? t.sizes[0].key : "");
                       }}
-                      className={`rounded-[24px] border-2 border-encre p-5 text-left transition hover:-translate-y-0.5 ${
-                        typeSlug === t.slug ? "bg-roi text-white shadow-[4px_4px_0_#1B1A3A]" : "bg-creme"
+                      className={`group overflow-hidden rounded-[24px] border-2 text-left transition hover:-translate-y-0.5 ${
+                        typeSlug === t.slug ? "border-roi bg-roi text-white shadow-lg" : "border-transparent bg-roi-light/50"
                       }`}
                     >
-                      <Bloom className="h-10 w-10" color={["#E0218A", "#FFC21A", "#FF7A1A", "#7B3FC4", "#5B8DEF"][i % 5]} center="#FFF8EE" />
-                      <span className="mt-3 block text-lg font-bold">{t.name}</span>
-                      <span className={`mt-1 block text-sm ${typeSlug === t.slug ? "text-white/85" : "text-gris"}`}>{t.description}</span>
+                      <span className="block aspect-[4/3] overflow-hidden">
+                        {TYPE_PHOTOS[t.slug] ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={TYPE_PHOTOS[t.slug]} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        ) : (
+                          <span className="flex h-full items-center justify-center bg-roi-light">
+                            <Bloom className="h-16 w-16" color={["#E8177D", "#FFC400", "#FF5C1A", "#6A2FD6", "#2135D4"][i % 5]} center="#FFFFFF" />
+                          </span>
+                        )}
+                      </span>
+                      <span className="block p-4">
+                        <span className="block font-display text-2xl leading-tight">{t.name}</span>
+                        <span className={`mt-1 block text-sm ${typeSlug === t.slug ? "text-white/85" : "text-gris"}`}>{t.description}</span>
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -338,11 +350,11 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
                           type="button"
                           aria-pressed={on}
                           onClick={() => setColors(p.colors)}
-                          className={`flex items-center gap-3 rounded-[20px] border-2 border-encre p-3 text-left font-semibold ${on ? "bg-encre text-white" : "bg-creme"}`}
+                          className={`flex items-center gap-3 rounded-[20px] border border-ligne p-3 text-left font-semibold ${on ? "bg-encre text-white" : "bg-creme"}`}
                         >
                           <span className="flex -space-x-2" aria-hidden="true">
                             {p.colors.map((c) => (
-                              <span key={c} className="h-8 w-8 rounded-full border-2 border-encre" style={{ background: hexOf(c) }} />
+                              <span key={c} className="h-8 w-8 rounded-full border border-ligne" style={{ background: hexOf(c) }} />
                             ))}
                           </span>
                           {p.name}
@@ -366,7 +378,7 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
                           onClick={() => setColors((c) => toggle(c, s.name, MAX_COLORS))}
                           className={`flex flex-col items-center gap-1 rounded-2xl p-2 text-sm font-medium ${on ? "bg-encre text-white" : ""}`}
                         >
-                          <span className={`h-12 w-12 rounded-full border-2 border-encre ${on ? "ring-4 ring-soleil" : ""}`} style={{ background: s.hex }} aria-hidden="true" />
+                          <span className={`h-12 w-12 rounded-full border border-ligne ${on ? "ring-4 ring-soleil" : ""}`} style={{ background: s.hex }} aria-hidden="true" />
                           {s.name}
                         </button>
                       );
@@ -415,9 +427,12 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
               <div className="grid gap-8 md:grid-cols-2">
                 <figure>
                   <div className="card-pop shape-arch aspect-[3/4] overflow-hidden bg-creme">
-                    <FlowerArt seed={previewSeed} palette={previewPalette} foliage={previewFoliage} variant={effectiveNature === "sechee" ? "seche" : "bouquet"} className="h-full w-full" title="Aperçu illustré de votre composition" />
+                    <Mosaic
+                      items={[...selected(flowers, flowerItems), ...selected(foliage, foliageItems)]}
+                      fallback={<FlowerArt seed={previewSeed} palette={previewPalette} foliage={previewFoliage} variant={effectiveNature === "sechee" ? "seche" : "bouquet"} className="h-full w-full" title="Aperçu illustré de votre composition" />}
+                    />
                   </div>
-                  <figcaption className="mt-3 text-sm text-gris">Aperçu illustré, avec vos couleurs.</figcaption>
+                  <figcaption className="mt-3 text-sm text-gris">Vos fleurs et feuillages choisis.</figcaption>
                 </figure>
                 <figure>
                   <div className="card-pop shape-petal relative flex aspect-[3/4] items-center justify-center overflow-hidden bg-violet-light">
@@ -569,13 +584,16 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
 
       {/* Récapitulatif */}
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Récapitulatif de votre composition">
-        <div className="card-pop overflow-hidden rounded-[36px] bg-creme">
+        <div className="card-pop overflow-hidden rounded-[36px] bg-white">
           <div className="aspect-[4/3] overflow-hidden border-b-2 border-encre">
             {visualUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={visualUrl} alt="" className="h-full w-full object-cover" />
             ) : (
-              <FlowerArt seed={previewSeed} palette={previewPalette} foliage={previewFoliage} variant={effectiveNature === "sechee" ? "seche" : "bouquet"} className="h-full w-full" />
+              <Mosaic
+                items={[...selected(flowers, flowerItems), ...selected(foliage, foliageItems)]}
+                fallback={<FlowerArt seed={previewSeed} palette={previewPalette} foliage={previewFoliage} variant={effectiveNature === "sechee" ? "seche" : "bouquet"} className="h-full w-full" />}
+              />
             )}
           </div>
           <div className="grid gap-3 p-6 text-sm">
@@ -588,7 +606,7 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
                 <span className="text-gris">Couleurs</span>
                 <span className="flex -space-x-1.5">
                   {colors.map((c) => (
-                    <span key={c} title={c} className="h-6 w-6 rounded-full border-2 border-encre" style={{ background: hexOf(c) }} />
+                    <span key={c} title={c} className="h-6 w-6 rounded-full border border-ligne" style={{ background: hexOf(c) }} />
                   ))}
                 </span>
               </div>
@@ -597,7 +615,7 @@ export function Configurator({ types, catalog, premiumCents, dates, demo }: Prop
             <Line label="Feuillage" value={foliage.join(", ")} />
             <Line label="Finitions" value={objects.join(", ")} />
             <Line label="Carte" value={cardWanted ? "Oui" : ""} />
-            <div className="mt-2 rounded-2xl bg-roi p-4 text-white">
+            <div className="mt-2 rounded-2xl bg-nuit p-4 text-white">
               <p className="text-xs font-bold tracking-widest uppercase opacity-80">Fourchette indicative</p>
               <p className="font-display text-2xl font-black">{estimate ? range(estimate.min, estimate.max) : "—"}</p>
               <p className="mt-1 text-xs opacity-85">Prix confirmé ensuite par Elisabeth.</p>
@@ -658,20 +676,26 @@ function ItemGrid({
                 aria-pressed={on}
                 disabled={full}
                 onClick={() => onToggle(it.name)}
-                className={`relative flex flex-col items-start gap-2 rounded-[22px] border-2 border-encre p-4 text-left transition hover:-translate-y-0.5 disabled:opacity-40 ${
-                  on ? "bg-encre text-white shadow-[4px_4px_0_#FFC21A]" : "bg-creme"
+                className={`group relative flex flex-col items-start overflow-hidden rounded-[22px] border-2 text-left transition hover:-translate-y-0.5 disabled:opacity-40 ${
+                  on ? "border-roi bg-roi text-white shadow-lg" : "border-transparent bg-roi-light/40"
                 }`}
               >
-                {it.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={it.image_url} alt="" className="h-14 w-14 rounded-full border-2 border-encre object-cover" />
-                ) : it.kind === "objet" ? (
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-encre bg-soleil text-2xl" aria-hidden="true">
-                    ✿
-                  </span>
-                ) : (
-                  <Bloom className="h-14 w-14" color={it.colors[0] ?? "#2E9E5B"} center={it.colors[1] ?? "#FFC21A"} petals={it.kind === "feuillage" ? 5 : 8} />
-                )}
+                <span className="relative block aspect-square w-full overflow-hidden bg-white">
+                  {it.image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={it.image_url} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  ) : (
+                    <span className="flex h-full items-center justify-center">
+                      <Bloom className="h-16 w-16" color={it.colors[0] ?? "#2E9E5B"} center={it.colors[1] ?? "#FFC400"} petals={it.kind === "feuillage" ? 5 : 8} />
+                    </span>
+                  )}
+                  {on && (
+                    <span className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-roi text-white ring-2 ring-white" aria-hidden="true">
+                      ✓
+                    </span>
+                  )}
+                </span>
+                <span className="flex w-full flex-col items-start gap-2 p-3">
                 <span className="font-semibold leading-tight">{it.name}</span>
                 {it.colors.length > 0 && (
                   <span className="flex gap-1" aria-hidden="true">
@@ -687,11 +711,26 @@ function ItemGrid({
                   {match && !on && <span className="rounded-full bg-roi-light px-2 py-0.5 text-encre">Dans vos couleurs</span>}
                   {it.nature === "sechee" && <span className="rounded-full bg-orange-light px-2 py-0.5 text-encre">Séchée</span>}
                 </span>
+                </span>
               </button>
             );
           })}
         </div>
       )}
+    </div>
+  );
+}
+
+function Mosaic({ items, fallback }: { items: CatalogItem[]; fallback: React.ReactNode }) {
+  const pics = items.filter((i) => i.image_url).slice(0, 6);
+  if (pics.length === 0) return <>{fallback}</>;
+  const cols = pics.length === 1 ? "grid-cols-1" : pics.length <= 4 ? "grid-cols-2" : "grid-cols-3";
+  return (
+    <div className={`grid h-full w-full gap-1 ${cols}`}>
+      {pics.map((p) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={p.id} src={p.image_url!} alt={p.name} className="h-full min-h-0 w-full object-cover" />
+      ))}
     </div>
   );
 }

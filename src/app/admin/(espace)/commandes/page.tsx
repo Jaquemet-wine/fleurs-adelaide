@@ -33,7 +33,7 @@ export default async function OrdersAdmin({ searchParams }: { searchParams: Prom
       {orders.length === 0 && <p>Aucune commande.</p>}
       <ul className="grid gap-4">
         {orders.map((o) => (
-          <li key={o.id} id={`c-${o.number}`} className="rounded-[24px] border-2 border-encre bg-white p-5">
+          <li key={o.id} id={`c-${o.number}`} className="rounded-[24px] border border-ligne bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-display text-xl font-bold">

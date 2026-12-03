@@ -1,5 +1,6 @@
 import "server-only";
 import catalogue from "@/data/catalogue.json";
+import { pexels } from "./images";
 import { db, isDbConfigured } from "./supabase/server";
 import type { CatalogItem, CompositionType, GalleryItem, Product, Settings } from "./types";
 
@@ -16,7 +17,7 @@ const demoProducts: Product[] = catalogue.products.map((p) => ({
   description: p.description,
   sizes: p.sizes,
   palette: p.palette,
-  image_url: null,
+  image_url: p.photo ? pexels(p.photo) : null,
   images: [],
   is_active: true,
   is_featured: p.featured,
@@ -32,7 +33,7 @@ const demoCatalog: CatalogItem[] = catalogue.catalog_items.map((c, i) => ({
   is_premium: c.premium,
   extra_cents: c.extra_cents,
   is_available: (c as { available?: boolean }).available !== false,
-  image_url: null,
+  image_url: (c as { photo?: number }).photo ? pexels((c as { photo?: number }).photo!, 400) : null,
   sort: i,
 }));
 

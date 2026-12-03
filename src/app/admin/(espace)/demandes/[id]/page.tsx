@@ -99,7 +99,7 @@ export default async function RequestAdmin({ params }: { params: Promise<{ id: s
           </Card>
         </div>
 
-        <div className="shape-arch aspect-[3/4] overflow-hidden border-2 border-encre">
+        <div className="shape-arch aspect-[3/4] overflow-hidden border border-ligne">
           {r.visual_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={r.visual_url} alt="Visuel généré par la cliente" className="h-full w-full object-cover" />

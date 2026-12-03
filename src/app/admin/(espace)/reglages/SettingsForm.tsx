@@ -18,7 +18,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   const [state, action, pending] = useActionState(saveSettings, null);
   return (
     <form action={action} className="grid gap-8">
-      <section className="grid gap-4 rounded-[24px] border-2 border-encre bg-white p-6">
+      <section className="grid gap-4 rounded-[24px] border border-ligne bg-white p-6">
         <h2 className="text-xl font-black">L&apos;atelier</h2>
         <label className="field">
           Adresse de retrait
@@ -40,7 +40,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-[24px] border-2 border-encre bg-white p-6">
+      <section className="grid gap-4 rounded-[24px] border border-ligne bg-white p-6">
         <h2 className="text-xl font-black">Créneaux de retrait</h2>
         <p className="text-sm text-gris">Pour chaque jour, les heures de début des créneaux d&apos;une heure, séparées par des virgules (ex. « 10:00, 11:00, 14:00 »). Laisser vide = fermé.</p>
         <div className="grid gap-3">
@@ -67,7 +67,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-[24px] border-2 border-encre bg-white p-6">
+      <section className="grid gap-4 rounded-[24px] border border-ligne bg-white p-6">
         <h2 className="text-xl font-black">Page « À propos »</h2>
         <label className="field">
           Texte de présentation <span className="text-sm font-normal text-gris">(une ligne vide entre deux paragraphes)</span>

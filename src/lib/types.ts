@@ -2,10 +2,10 @@ export type Category = "bouquets" | "sechees" | "mariage" | "deco";
 export type Nature = "fraiche" | "sechee" | "les_deux";
 
 export const CATEGORIES: { key: Category; label: string; color: string }[] = [
-  { key: "bouquets", label: "Bouquets du moment", color: "#E0218A" },
-  { key: "sechees", label: "Fleurs séchées", color: "#FF7A1A" },
-  { key: "mariage", label: "Mariage", color: "#1F3BB3" },
-  { key: "deco", label: "Déco & petits plaisirs", color: "#7B3FC4" },
+  { key: "bouquets", label: "Bouquets du moment", color: "#E8177D" },
+  { key: "sechees", label: "Fleurs séchées", color: "#D9480F" },
+  { key: "mariage", label: "Mariage", color: "#2135D4" },
+  { key: "deco", label: "Déco & petits plaisirs", color: "#6A2FD6" },
 ];
 
 export type ProductSize = { label: string; price_cents: number };

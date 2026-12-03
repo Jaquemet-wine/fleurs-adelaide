@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/data";
-import { FlowerArt } from "@/components/FlowerArt";
-import { Bloom, Leaf } from "@/components/Deco";
+import { SCENES } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -14,15 +13,14 @@ export default async function AboutPage() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <div className="relative mx-auto w-full max-w-md">
-          <div className="card-pop shape-petal aspect-square overflow-hidden">
-            <FlowerArt seed="atelier" palette={["#FFC21A", "#1F3BB3", "#E0218A", "#FF7A1A"]} background="#ECE2FA" className="h-full w-full" title="Illustration de l'atelier (photo à venir)" />
+          <div className="photo-frame aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[36px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={SCENES.atelier} alt="Fleuriste composant un bouquet à l'atelier (photo d'illustration)" className="h-full w-full object-cover" />
           </div>
-          <Leaf className="sway absolute -top-8 -left-4 h-20 w-20" />
-          <Bloom className="spin-slow absolute -right-6 -bottom-6 h-24 w-24" color="#E0218A" center="#FFF8EE" />
         </div>
         <div>
-          <p className="font-bold tracking-widest text-fuchsia uppercase">À propos</p>
-          <h1 className="mt-2 text-5xl font-black">Bonjour, moi c&apos;est Elisabeth</h1>
+          <p className="eyebrow text-fuchsia">L&apos;atelier</p>
+          <h1 className="mt-3 text-6xl">Bonjour, moi c&apos;est Elisabeth</h1>
           <div className="mt-6 grid gap-4 text-lg leading-relaxed text-gris">
             {settings.about_text.split(/\n+/).map((para, i) => (
               <p key={i}>{para}</p>

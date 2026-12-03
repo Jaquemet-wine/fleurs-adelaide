@@ -30,7 +30,7 @@ export function Badge({ status, label }: { status: string; label: string }) {
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-[24px] border-2 border-encre bg-white p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-[24px] border border-ligne bg-white p-5 ${className}`}>{children}</div>;
 }
 
 export function Filters({ base, current, options }: { base: string; current?: string; options: { value: string; label: string }[] }) {

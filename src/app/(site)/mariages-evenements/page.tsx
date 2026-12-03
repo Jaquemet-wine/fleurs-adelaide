@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { getProducts } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { InquiryForm } from "@/components/forms/InquiryForm";
-import { FlowerArt } from "@/components/FlowerArt";
-import { Bloom, Sparkle } from "@/components/Deco";
+import { SCENES } from "@/lib/images";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -28,8 +27,9 @@ export default async function EventsPage() {
     <>
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-2">
         <div>
-          <h1 className="text-5xl leading-none font-black sm:text-6xl">
-            Mariages <span className="text-fuchsia italic">&amp;</span> événements
+          <p className="eyebrow text-roi">Fleuriste événementiel</p>
+          <h1 className="mt-3 text-6xl leading-none sm:text-7xl">
+            Mariages <span className="text-fuchsia italic">&amp; événements</span>
           </h1>
           <p className="mt-6 text-lg text-gris">
             Votre journée mérite des fleurs qui vous ressemblent. Elisabeth vous accompagne du premier échange au jour J : choix des fleurs de saison,
@@ -40,11 +40,14 @@ export default async function EventsPage() {
           </a>
         </div>
         <div className="relative mx-auto w-full max-w-md">
-          <div className="card-pop shape-arch aspect-[4/5] overflow-hidden">
-            <FlowerArt seed="mariage-hero" palette={["#FFFFFF", "#FF8FC7", "#1F3BB3"]} background="#DFE5FF" className="h-full w-full" />
+          <div className="photo-frame aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[36px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={SCENES.mariee} alt="Bouquet de mariée coloré" className="h-full w-full object-cover" />
           </div>
-          <Bloom className="spin-slow absolute -bottom-8 -left-8 h-28 w-28" color="#FFC21A" center="#E0218A" />
-          <Sparkle className="sway absolute -top-4 -right-4 h-14 w-14" color="#FF7A1A" />
+          <div className="absolute -bottom-6 -left-6 w-40 overflow-hidden rounded-[24px] border-4 border-white shadow-xl sm:w-48">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={SCENES.voiture} alt="Voiture des mariés fleurie" className="aspect-square w-full object-cover" />
+          </div>
         </div>
       </section>
 

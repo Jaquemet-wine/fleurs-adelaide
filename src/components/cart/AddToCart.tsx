@@ -47,7 +47,7 @@ export function AddToCart({ product, sizes }: Props) {
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <p className="font-display text-4xl font-black text-roi">{euros(current.price_cents * qty)}</p>
-        <div className="flex items-center rounded-full border-2 border-encre bg-white">
+        <div className="flex items-center rounded-full border border-ligne bg-white">
           <button type="button" className="h-12 w-12 text-xl font-bold" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Diminuer la quantité">
             −
           </button>

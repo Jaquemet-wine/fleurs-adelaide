@@ -11,7 +11,7 @@ export function ProductForm({ product }: { product: Product | null }) {
   const pal = (product?.palette ?? []).map((p) => p.toUpperCase());
 
   return (
-    <form action={action} className="grid gap-5 rounded-[24px] border-2 border-encre bg-white p-6">
+    <form action={action} className="grid gap-5 rounded-[24px] border border-ligne bg-white p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="field">
           Nom
@@ -48,7 +48,7 @@ export function ProductForm({ product }: { product: Product | null }) {
       {product?.image_url && (
         <div className="flex items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={product.image_url} alt="" className="h-24 w-20 rounded-xl border-2 border-encre object-cover" />
+          <img src={product.image_url} alt="" className="h-24 w-20 rounded-xl border border-ligne object-cover" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="remove_image" /> Retirer la photo principale
           </label>
@@ -62,7 +62,7 @@ export function ProductForm({ product }: { product: Product | null }) {
             {product.images.map((src) => (
               <label key={src} className="flex flex-col items-center gap-1 text-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" className="h-20 w-20 rounded-xl border-2 border-encre object-cover" />
+                <img src={src} alt="" className="h-20 w-20 rounded-xl border border-ligne object-cover" />
                 <input type="checkbox" name="keep_images" value={src} defaultChecked /> garder
               </label>
             ))}
@@ -74,9 +74,9 @@ export function ProductForm({ product }: { product: Product | null }) {
         <legend className="font-medium">Couleurs de l&apos;illustration (utilisées tant qu&apos;il n&apos;y a pas de photo)</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {SWATCHES.map((s) => (
-            <label key={s.hex} className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-encre bg-white py-1 pr-3 pl-1 text-sm has-[:checked]:bg-encre has-[:checked]:text-white">
+            <label key={s.hex} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-ligne bg-white py-1 pr-3 pl-1 text-sm has-[:checked]:bg-encre has-[:checked]:text-white">
               <input type="checkbox" name="palette" value={s.hex} defaultChecked={pal.includes(s.hex)} className="sr-only" />
-              <span className="h-6 w-6 rounded-full border-2 border-encre" style={{ background: s.hex }} aria-hidden="true" />
+              <span className="h-6 w-6 rounded-full border border-ligne" style={{ background: s.hex }} aria-hidden="true" />
               {s.name}
             </label>
           ))}

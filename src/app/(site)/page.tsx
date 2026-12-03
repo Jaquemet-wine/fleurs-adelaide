@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { getProducts } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
-import { FlowerArt } from "@/components/FlowerArt";
-import { Bloom, Leaf, Sparkle, Wave } from "@/components/Deco";
+import { SCENES, pexels } from "@/lib/images";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 const WORDS = ["Bouquets du moment", "Mariages", "Fleurs séchées", "Créations sur mesure", "Retrait à l'atelier", "Bretagne"];
+
+function Photo({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} className={`h-full w-full object-cover ${className}`} />;
+}
 
 export default async function HomePage() {
   const products = await getProducts();
@@ -16,72 +20,88 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden">
-        <Sparkle className="sway absolute top-10 left-[46%] hidden h-14 w-14 md:block" color="#FFC21A" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
+      <section className="relative overflow-hidden bg-nuit text-white">
+        <div className="pointer-events-none absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full bg-roi opacity-60 blur-[120px]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-fuchsia opacity-40 blur-[120px]" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-20 lg:pb-28">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border-2 border-encre bg-white px-4 py-1.5 text-sm font-semibold">
-              <span className="h-2.5 w-2.5 rounded-full bg-feuille" aria-hidden="true" /> {SITE.tagline}
-            </p>
-            <h1 className="mt-6 text-5xl leading-[0.95] font-black sm:text-6xl lg:text-7xl">
-              Des fleurs <span className="text-fuchsia italic">qui ont</span> <span className="relative inline-block text-roi">du caractère</span>
-              <span className="text-orange">.</span>
+            <p className="eyebrow text-soleil">{SITE.tagline}</p>
+            <h1 className="mt-5 text-[3.6rem] leading-[0.92] sm:text-7xl lg:text-[6.2rem]">
+              Des fleurs qui
+              <br />
+              <span className="text-rose italic">font la fête</span>
+              <span className="text-soleil">.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-gris sm:text-xl">
-              Bouquets colorés, fleurs séchées et décors de mariage, composés à la main par {SITE.owner}. Choisissez une création ou imaginez la
-              vôtre, puis venez la chercher à l&apos;atelier.
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
+              Bouquets éclatants, fleurs séchées et décors de mariage, composés à la main par {SITE.owner}. Choisissez une création ou
+              imaginez la vôtre, puis venez la chercher à l&apos;atelier.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/boutique" className="btn btn-roi">
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link href="/boutique" className="btn btn-soleil">
                 Voir la boutique
               </Link>
-              <Link href="/creer" className="btn btn-soleil">
-                Créer mon bouquet
+              <Link href="/creer" className="btn btn-ghost text-white">
+                Créer mon bouquet →
               </Link>
             </div>
           </div>
 
-          <div className="relative mx-auto grid h-[440px] w-full max-w-[520px] grid-cols-2 gap-4 sm:h-[520px]">
-            <div className="card-pop shape-arch row-span-2 overflow-hidden bg-white">
-              <FlowerArt seed="hero-1" palette={["#1F3BB3", "#E0218A", "#FFC21A", "#FFFFFF"]} background="#DFE5FF" className="h-full w-full" />
+          <div className="relative mx-auto grid h-[460px] w-full max-w-[560px] grid-cols-[1.25fr_1fr] gap-4 sm:h-[560px]">
+            <div className="row-span-2 overflow-hidden rounded-t-[999px] rounded-b-[32px]">
+              <Photo src={SCENES.heroMain} alt="Bouquets colorés à l'atelier" />
             </div>
-            <div className="card-pop shape-petal overflow-hidden bg-white">
-              <FlowerArt seed="hero-2" palette={["#FF7A1A", "#FFC21A", "#E0218A"]} background="#FFF1C7" className="h-full w-full" />
+            <div className="overflow-hidden rounded-[32px] rounded-tr-[120px]">
+              <Photo src={SCENES.heroSide} alt="Bouquet bleu et eucalyptus" />
             </div>
-            <div className="card-pop shape-arch-down overflow-hidden bg-white">
-              <FlowerArt seed="hero-3" palette={["#7B3FC4", "#FF8FC7", "#FFFFFF"]} background="#FFE3F1" variant="seche" className="h-full w-full" />
+            <div className="overflow-hidden rounded-[32px] rounded-bl-[120px]">
+              <Photo src={SCENES.heroSmall} alt="Bouquet de mariée rouge et orange" />
             </div>
-            <Bloom className="spin-slow absolute -bottom-8 -left-8 h-28 w-28" color="#FF7A1A" center="#1F3BB3" />
-            <Leaf className="sway absolute -top-6 right-6 h-16 w-16" />
+            <div className="absolute -bottom-6 -left-4 rotate-[-6deg] rounded-2xl bg-soleil px-5 py-3 font-display text-2xl text-encre shadow-xl sm:-left-10">
+              Fait main, <span className="italic">sur commande</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ---------- Bandeau défilant ---------- */}
-      <div className="overflow-hidden border-y-2 border-encre bg-roi py-4 text-white" aria-hidden="true">
-        <div className="marquee font-display text-2xl font-bold italic">
+      <div className="overflow-hidden bg-roi py-4 text-white" aria-hidden="true">
+        <div className="marquee font-display text-3xl italic">
           {[...WORDS, ...WORDS].map((w, i) => (
             <span key={i} className="flex items-center gap-12 whitespace-nowrap">
-              {w} <span className="text-soleil">✿</span>
+              {w} <span className="text-soleil not-italic">✺</span>
             </span>
           ))}
         </div>
       </div>
 
       {/* ---------- Trois portes ---------- */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <h2 className="max-w-2xl text-4xl font-black sm:text-5xl">Trois façons de se faire plaisir</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="max-w-2xl text-5xl sm:text-6xl">
+            Trois façons de <span className="text-fuchsia italic">se faire plaisir</span>
+          </h2>
+          <p className="max-w-sm text-gris">Prêt à offrir, composé fleur par fleur, ou pensé pour le plus beau jour de votre vie.</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { href: "/boutique", title: "Choisir dans la boutique", text: "Des créations prêtes à commander, payées en ligne ou au retrait.", bg: "bg-fuchsia", fg: "text-white", shape: "rounded-[40px] rounded-tl-[140px]", c: "#FFC21A" },
-            { href: "/creer", title: "Composer mon bouquet", text: "Fleurs, feuillages, couleurs, emballage : vous choisissez, on vous montre le résultat.", bg: "bg-roi", fg: "text-white", shape: "rounded-t-[160px] rounded-b-[40px]", c: "#FF8FC7" },
-            { href: "/mariages-evenements", title: "Fleurir un événement", text: "Mariage, baptême, anniversaire : un devis sur mesure pour le jour J.", bg: "bg-orange", fg: "text-encre", shape: "rounded-[40px] rounded-br-[140px]", c: "#1F3BB3" },
-          ].map((d) => (
-            <Link key={d.href} href={d.href} className={`card-pop group relative flex min-h-72 flex-col justify-end overflow-hidden p-8 pt-24 transition hover:-translate-y-1 hover:-rotate-1 ${d.bg} ${d.fg} ${d.shape}`}>
-              <Bloom className="absolute -top-10 -right-10 h-28 w-28 transition duration-700 group-hover:rotate-90" color={d.c} center="#FFF8EE" />
-              <h3 className="text-3xl font-black leading-tight">{d.title}</h3>
-              <p className="mt-3 text-lg opacity-90">{d.text}</p>
-              <span className="mt-6 font-bold underline decoration-2 underline-offset-4">C&apos;est par ici →</span>
+            { href: "/boutique", title: "La boutique", text: "Des créations prêtes à commander, payées en ligne ou au retrait.", img: pexels(36828044, 800), tint: "from-roi/90" },
+            { href: "/creer", title: "Composer mon bouquet", text: "Fleurs, feuillages, couleurs, emballage : vous choisissez tout.", img: pexels(37222812, 800), tint: "from-fuchsia/90" },
+            { href: "/mariages-evenements", title: "Mariages & événements", text: "Un devis sur mesure pour fleurir le jour J.", img: SCENES.reception, tint: "from-orange/90" },
+          ].map((d, i) => (
+            <Link
+              key={d.href}
+              href={d.href}
+              className={`group relative flex min-h-[440px] flex-col justify-end overflow-hidden p-8 text-white ${i === 1 ? "rounded-t-[999px] rounded-b-[32px]" : "rounded-[32px]"}`}
+            >
+              <Photo src={d.img} alt="" className="absolute inset-0 transition duration-700 group-hover:scale-105" />
+              <div className={`absolute inset-0 bg-gradient-to-t ${d.tint} via-black/25 to-transparent`} aria-hidden="true" />
+              <div className="relative">
+                <h3 className="text-4xl">{d.title}</h3>
+                <p className="mt-2 text-lg text-white/90">{d.text}</p>
+                <span className="mt-5 inline-flex items-center gap-2 font-bold">
+                  Découvrir <span className="transition group-hover:translate-x-1">→</span>
+                </span>
+              </div>
             </Link>
           ))}
         </div>
@@ -89,16 +109,16 @@ export default async function HomePage() {
 
       {/* ---------- Coups de cœur ---------- */}
       {featured.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-4xl font-black sm:text-5xl">
-              Les coups de <span className="text-fuchsia italic">cœur</span>
+            <h2 className="text-5xl sm:text-6xl">
+              Les coups de <span className="text-roi italic">cœur</span>
             </h2>
             <Link href="/boutique" className="btn btn-ghost btn-sm">
               Toute la boutique
             </Link>
           </div>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p, i) => (
               <ProductCard key={p.id} product={p} index={i} />
             ))}
@@ -107,72 +127,82 @@ export default async function HomePage() {
       )}
 
       {/* ---------- Configurateur ---------- */}
-      <section className="relative">
-        <Wave color="#7B3FC4" className="block h-12 w-full" />
-        <div className="bg-violet text-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
-            <div>
-              <p className="font-bold tracking-widest text-soleil uppercase">Nouveau</p>
-              <h2 className="mt-2 text-4xl font-black sm:text-5xl">Composez votre bouquet, on vous le montre.</h2>
-              <ol className="mt-8 grid gap-4 text-lg">
-                {["L'occasion et pour qui", "Le style et la taille", "Vos couleurs, vos fleurs, vos feuillages", "Un visuel de ce que ça pourrait donner", "Une fourchette de prix, confirmée par Elisabeth"].map((s, i) => (
-                  <li key={s} className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white bg-soleil font-bold text-encre">{i + 1}</span>
-                    {s}
-                  </li>
-                ))}
-              </ol>
-              <Link href="/creer" className="btn btn-soleil mt-10">
-                Je compose mon bouquet
-              </Link>
+      <section className="bg-fuchsia text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2">
+          <div className="relative mx-auto w-full max-w-md lg:order-2">
+            <div className="aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[40px] shadow-2xl">
+              <Photo src={SCENES.configurateur} alt="Bouquet coloré composé sur mesure" />
             </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="card-pop shape-petal aspect-[4/5] overflow-hidden bg-white">
-                <FlowerArt seed="configurateur" palette={["#1F3BB3", "#FFC21A", "#E0218A", "#FF7A1A"]} background="#FFF8EE" className="h-full w-full" />
-              </div>
-              <Sparkle className="sway absolute -top-6 -left-6 h-16 w-16" color="#FF8FC7" />
+            <div className="absolute -bottom-5 -left-5 rounded-2xl bg-white px-5 py-4 text-encre shadow-xl">
+              <p className="eyebrow text-gris">Fourchette indicative</p>
+              <p className="font-display text-3xl">45 € – 60 €</p>
             </div>
           </div>
+          <div>
+            <p className="eyebrow text-soleil">Le configurateur</p>
+            <h2 className="mt-3 text-5xl sm:text-6xl">
+              Composez votre bouquet, <span className="italic">on vous le montre.</span>
+            </h2>
+            <ol className="mt-10 grid gap-5 text-lg">
+              {["L'occasion et pour qui", "Le style et la taille", "Vos couleurs, vos fleurs, vos feuillages", "Un visuel de ce que ça pourrait donner", "Un prix confirmé par Elisabeth"].map((s, i) => (
+                <li key={s} className="flex items-center gap-5 border-b border-white/25 pb-4">
+                  <span className="font-display text-4xl text-soleil italic">{String(i + 1).padStart(2, "0")}</span>
+                  {s}
+                </li>
+              ))}
+            </ol>
+            <Link href="/creer" className="btn btn-soleil mt-10">
+              Je compose mon bouquet
+            </Link>
+          </div>
         </div>
-        <Wave color="#7B3FC4" className="block h-12 w-full" flip />
       </section>
 
       {/* ---------- Mariages ---------- */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <div className="card-pop relative overflow-hidden rounded-[48px] bg-soleil p-8 sm:p-14">
-          <Bloom className="absolute -right-10 -bottom-10 h-52 w-52" color="#1F3BB3" center="#FF8FC7" petals={10} />
-          <div className="relative max-w-2xl">
-            <h2 className="text-4xl font-black sm:text-5xl">Votre mariage en fleurs</h2>
-            <p className="mt-4 text-lg">
-              Bouquet de mariée, boutonnières, bracelets et couronnes, centres de table, arche, décoration de la voiture des mariés… Racontez-moi votre
-              journée, je vous prépare un devis.
+      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="aspect-[3/4] overflow-hidden rounded-[28px] rounded-tl-[140px]">
+              <Photo src={SCENES.mariee} alt="Bouquet de mariée coloré" />
+            </div>
+            <div className="mt-16 aspect-[3/4] overflow-hidden rounded-[28px] rounded-br-[140px]">
+              <Photo src={SCENES.table} alt="Centre de table de mariage" />
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow text-roi">Fleuriste événementiel</p>
+            <h2 className="mt-3 text-5xl sm:text-6xl">
+              Votre mariage <span className="text-orange italic">en fleurs</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-gris">
+              Bouquet de mariée, boutonnières, bracelets et couronnes, centres de table, arche, voiture des mariés… Racontez-moi votre journée, je vous
+              prépare un devis sur mesure.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Bouquet de mariée", "Boutonnières", "Centres de table", "Voiture des mariés", "Arche", "Couronnes"].map((t) => (
-                <span key={t} className="rounded-full border-2 border-encre bg-white px-4 py-1.5 font-medium">
+              {["Bouquet de mariée", "Boutonnières", "Centres de table", "Voiture des mariés", "Arche", "Couronnes"].map((t, i) => (
+                <span key={t} className={`rounded-full px-4 py-1.5 text-sm font-bold ${["bg-roi text-white", "bg-soleil", "bg-fuchsia text-white", "bg-orange text-white", "bg-nuit text-white", "bg-feuille text-white"][i]}`}>
                   {t}
                 </span>
               ))}
             </div>
-            <Link href="/mariages-evenements#devis" className="btn btn-roi mt-8">
+            <Link href="/mariages-evenements#devis" className="btn btn-roi mt-9">
               Demander un devis
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ---------- Retrait ---------- */}
+      {/* ---------- Comment ça marche ---------- */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-4xl font-black sm:text-5xl">Comment ça marche ?</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-[32px] bg-ligne md:grid-cols-3">
           {[
-            { n: "1", t: "Vous commandez", d: "Dans la boutique ou via le configurateur, en choisissant votre jour et votre créneau de retrait.", c: "bg-rose-light" },
-            { n: "2", t: "Elisabeth compose", d: "Chaque création est faite à la main, avec les fleurs du moment.", c: "bg-feuille-light" },
-            { n: "3", t: "Vous retirez à l'atelier", d: "Paiement en ligne à la commande, ou en espèces sur place.", c: "bg-roi-light" },
+            { n: "01", t: "Vous commandez", d: "Dans la boutique ou via le configurateur, avec votre jour et votre créneau de retrait.", c: "text-roi" },
+            { n: "02", t: "Elisabeth compose", d: "Chaque création est faite à la main, avec les fleurs du moment.", c: "text-fuchsia" },
+            { n: "03", t: "Vous retirez à l'atelier", d: "Paiement en ligne à la commande, ou en espèces sur place.", c: "text-orange" },
           ].map((s) => (
-            <div key={s.n} className={`card-pop rounded-[32px] p-8 ${s.c}`}>
-              <p className="font-display text-6xl font-black text-roi">{s.n}</p>
-              <h3 className="mt-2 text-2xl font-bold">{s.t}</h3>
+            <div key={s.n} className="bg-white p-10">
+              <p className={`font-display text-6xl italic ${s.c}`}>{s.n}</p>
+              <h3 className="mt-4 text-3xl">{s.t}</h3>
               <p className="mt-2 text-gris">{s.d}</p>
             </div>
           ))}

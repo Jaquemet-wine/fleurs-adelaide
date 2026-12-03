@@ -4,7 +4,7 @@ export function StatusSteps({ steps, current }: { steps: string[]; current: numb
       {steps.map((s, i) => (
         <li key={s} className="flex items-center gap-3 sm:flex-col sm:items-start" aria-current={i === current ? "step" : undefined}>
           <span
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-encre font-bold ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ligne font-bold ${
               i < current ? "bg-feuille text-white" : i === current ? "bg-soleil" : "bg-white text-gris"
             }`}
           >

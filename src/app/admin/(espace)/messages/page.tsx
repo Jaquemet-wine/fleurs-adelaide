@@ -25,7 +25,7 @@ export default async function MessagesAdmin({ searchParams }: { searchParams: Pr
       {list.length === 0 && <p>Rien pour le moment.</p>}
       <ul className="grid gap-4">
         {list.map((m) => (
-          <li key={m.id} className="rounded-[24px] border-2 border-encre bg-white p-5">
+          <li key={m.id} className="rounded-[24px] border border-ligne bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-display text-xl font-bold">

@@ -31,7 +31,7 @@ export function CartView() {
       <ul className="grid gap-4">
         {lines.map((l) => (
           <li key={`${l.productId}-${l.sizeLabel}`} className="card-pop flex flex-wrap items-center gap-5 rounded-[28px] bg-white p-4">
-            <div className="shape-petal h-24 w-20 shrink-0 overflow-hidden border-2 border-encre">
+            <div className="shape-petal h-24 w-20 shrink-0 overflow-hidden border border-ligne">
               {l.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={l.imageUrl} alt="" className="h-full w-full object-cover" />
@@ -47,7 +47,7 @@ export function CartView() {
                 {l.sizeLabel} · {euros(l.unitCents)}
               </p>
             </div>
-            <div className="flex items-center rounded-full border-2 border-encre">
+            <div className="flex items-center rounded-full border border-ligne">
               <button type="button" className="h-11 w-11 text-lg font-bold" onClick={() => setQuantity(l.productId, l.sizeLabel, l.quantity - 1)} aria-label={`Retirer un ${l.name}`}>
                 −
               </button>

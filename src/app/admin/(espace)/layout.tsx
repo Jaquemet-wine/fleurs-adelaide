@@ -43,7 +43,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="mx-auto flex max-w-7xl flex-wrap gap-8 px-4 py-6">
         <nav aria-label="Menu de gestion" className="flex w-full flex-wrap gap-2 lg:w-56 lg:flex-col">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-full border-2 border-encre bg-white px-4 py-2 text-sm font-semibold hover:bg-soleil">
+            <Link key={n.href} href={n.href} className="rounded-full border border-ligne bg-white px-4 py-2 text-sm font-semibold hover:bg-soleil">
               {n.label}
             </Link>
           ))}

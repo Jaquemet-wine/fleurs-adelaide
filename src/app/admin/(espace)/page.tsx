@@ -48,11 +48,11 @@ export default async function Dashboard() {
     <>
       <PageTitle>Bonjour Elisabeth ✿</PageTitle>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Link href="/admin/demandes?statut=a_traiter" className="rounded-[24px] border-2 border-encre bg-fuchsia p-6 text-white shadow-[4px_4px_0_#1B1A3A]">
+        <Link href="/admin/demandes?statut=a_traiter" className="rounded-[24px] border border-ligne bg-fuchsia p-6 text-white shadow-lg">
           <p className="font-display text-5xl font-black">{toStudy.count ?? 0}</p>
           <p className="font-semibold">composition(s) perso à chiffrer</p>
         </Link>
-        <Link href="/admin/messages?statut=nouveau" className="rounded-[24px] border-2 border-encre bg-soleil p-6 shadow-[4px_4px_0_#1B1A3A]">
+        <Link href="/admin/messages?statut=nouveau" className="rounded-[24px] border border-ligne bg-soleil p-6 shadow-lg">
           <p className="font-display text-5xl font-black">{newInquiries.count ?? 0}</p>
           <p className="font-semibold">nouveau(x) devis ou message(s)</p>
         </Link>
@@ -65,7 +65,7 @@ export default async function Dashboard() {
         <ul className="grid gap-3">
           {pickups.map((p) => (
             <li key={p.key}>
-              <Link href={p.href} className="block rounded-[20px] border-2 border-encre bg-white p-4 hover:bg-rose-light">
+              <Link href={p.href} className="block rounded-[20px] border border-ligne bg-white p-4 hover:bg-rose-light">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-bold">
                     {p.date === today ? "Aujourd'hui" : longDate(p.date)} · {slotLabel(p.slot)} · {p.who}
