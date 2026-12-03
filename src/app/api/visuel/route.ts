@@ -11,8 +11,27 @@ const PER_IP = Number(process.env.VISUAL_MAX_PER_DAY ?? 5);
 const GLOBAL = Number(process.env.VISUAL_GLOBAL_MAX_PER_DAY ?? 150);
 const memory = new Map<string, number[]>();
 
+function cloudflareReady() {
+  return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
+}
+
 function gatewayReady() {
-  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
+  return cloudflareReady() || Boolean(process.env.AI_GATEWAY_API_KEY);
+}
+
+/** Cloudflare Workers AI (FLUX.1 schnell) : gratuit dans la limite quotidienne de Cloudflare. */
+async function generateWithCloudflare(prompt: string): Promise<{ bytes: Uint8Array; mediaType: string; base64: string }> {
+  const model = process.env.CLOUDFLARE_IMAGE_MODEL || "@cf/black-forest-labs/flux-1-schnell";
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, steps: 6 }),
+  });
+  if (!res.ok) throw new Error(`Cloudflare ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const data = (await res.json()) as { result?: { image?: string } };
+  const base64 = data.result?.image;
+  if (!base64) throw new Error("Cloudflare : pas d'image dans la réponse");
+  return { base64, bytes: Uint8Array.from(Buffer.from(base64, "base64")), mediaType: "image/jpeg" };
 }
 
 function ipHash(req: Request) {
@@ -71,11 +90,15 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { image } = await generateImage({
-      model: process.env.IMAGE_MODEL || "google/imagen-4.0-generate-001",
-      prompt: buildVisualPrompt(input),
-      aspectRatio: "3:4",
-    });
+    const prompt = buildVisualPrompt(input);
+    let image: { uint8Array: Uint8Array; mediaType: string; base64: string };
+    if (cloudflareReady()) {
+      const cf = await generateWithCloudflare(prompt);
+      image = { uint8Array: cf.bytes, mediaType: cf.mediaType, base64: cf.base64 };
+    } else {
+      const out = await generateImage({ model: process.env.IMAGE_MODEL || "google/imagen-4.0-generate-001", prompt, aspectRatio: "3:4" });
+      image = { uint8Array: out.image.uint8Array, mediaType: out.image.mediaType, base64: out.image.base64 };
+    }
     await record(hash);
 
     let url: string;

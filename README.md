@@ -39,7 +39,7 @@ npm run dev   # http://localhost:3000
 2. **Compte d'Elisabeth** : Supabase › Authentication › Users › *Add user* (e-mail + mot de passe), et mettre cet e-mail dans `ADMIN_EMAILS`.
 3. **Vercel** : importer le dépôt, renseigner les variables de `.env.example`, déployer.
 4. **Stripe** (paiement carte) : récupérer la clé secrète ; créer un webhook vers `https://<site>/api/stripe/webhook` sur l'événement `checkout.session.completed`, et copier son secret dans `STRIPE_WEBHOOK_SECRET`. Commencer en mode test (`sk_test_…`).
-5. **Visuels IA** : activer AI Gateway sur le projet Vercel (ou créer une clé `AI_GATEWAY_API_KEY`). Chaque image est facturée à l'usage : les limites `VISUAL_MAX_PER_DAY` (par visiteur) et `VISUAL_GLOBAL_MAX_PER_DAY` protègent le budget.
+5. **Visuels IA (gratuit)** : créer un compte Cloudflare, récupérer l’Account ID et un jeton API avec la permission « Workers AI », puis renseigner `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`. Le quota gratuit de Cloudflare (10 000 « neurons » par jour) couvre largement l’usage ; les limites `VISUAL_MAX_PER_DAY` et `VISUAL_GLOBAL_MAX_PER_DAY` évitent de le dépasser. (Alternative payante : Vercel AI Gateway avec `AI_GATEWAY_API_KEY`.)
 6. **E-mails** (facultatif mais conseillé) : compte Resend + domaine vérifié (une fois le nom de domaine acheté), puis `RESEND_API_KEY`, `EMAIL_FROM`, `NOTIFY_EMAIL`.
 7. **Nom de domaine** : l'ajouter dans Vercel › Domains et mettre à jour `NEXT_PUBLIC_SITE_URL`.
 

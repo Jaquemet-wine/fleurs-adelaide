@@ -164,6 +164,8 @@ create table if not exists visual_generations (
 create index if not exists visual_generations_ip_idx on visual_generations (ip_hash, created_at);
 create index if not exists orders_pickup_idx on orders (pickup_date);
 create index if not exists requests_pickup_idx on custom_requests (pickup_date);
+create index if not exists order_items_order_idx on order_items (order_id);
+create index if not exists order_items_product_idx on order_items (product_id);
 
 -- ---------- Sécurité ----------
 alter table products enable row level security;
