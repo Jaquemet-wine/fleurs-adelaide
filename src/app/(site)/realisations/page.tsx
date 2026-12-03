@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Réalisations" };
 
-const SHAPES = ["shape-arch", "shape-petal", "rounded-[32px]", "shape-arch-down", "shape-petal-2", "rounded-full"];
+const SHAPES = ["rounded-t-[999px] rounded-b-[28px]", "rounded-[28px]", "rounded-[28px] rounded-tr-[120px]", "rounded-[28px]", "rounded-[28px] rounded-bl-[120px]", "rounded-[28px]"];
 
 export default async function GalleryPage() {
   const gallery = await getGallery();
@@ -22,16 +22,16 @@ export default async function GalleryPage() {
       <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3">
         {gallery.map((g, i) => (
           <figure key={g.id} className="mb-6 break-inside-avoid">
-            <div className={`card-pop overflow-hidden ${SHAPES[i % SHAPES.length] === "rounded-full" ? "aspect-square rounded-full" : SHAPES[i % SHAPES.length]}`}>
+            <div className={`photo-frame overflow-hidden ${SHAPES[i % SHAPES.length]}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={g.image_url} alt={g.caption || "Création florale"} className="h-full w-full object-cover" loading="lazy" />
             </div>
-            {g.caption && <figcaption className="mt-3 font-medium">{g.caption}</figcaption>}
+            {g.caption && <figcaption className="mt-3 font-display text-xl">{g.caption}</figcaption>}
           </figure>
         ))}
         {fallback.map((p, i) => (
           <figure key={p.id} className="mb-6 break-inside-avoid">
-            <div className={`card-pop overflow-hidden ${i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"} ${SHAPES[i % 5]}`}>
+            <div className={`photo-frame overflow-hidden ${i % 3 === 0 ? "aspect-[3/4]" : "aspect-square"} ${SHAPES[i % 5]}`}>
               <ProductVisual product={p} />
             </div>
             <figcaption className="mt-3 font-medium">{p.name}</figcaption>
