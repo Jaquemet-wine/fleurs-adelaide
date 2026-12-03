@@ -18,6 +18,27 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   const [state, action, pending] = useActionState(saveSettings, null);
   return (
     <form action={action} className="grid gap-8">
+      <section className="grid gap-4 rounded-[24px] border border-ligne bg-soleil-light p-6">
+        <h2 className="text-xl font-black">Bandeau « du moment »</h2>
+        <p className="text-sm text-gris">Affiché tout en haut du site. Laissez vide pour ne rien afficher.</p>
+        <label className="field">
+          Message
+          <input className="input" name="announcement" maxLength={160} defaultValue={settings.announcement} placeholder="Fête des mères : commandez avant le 28 mai !" />
+        </label>
+        <label className="field">
+          Lien (facultatif)
+          <select className="input" name="announcement_link" defaultValue={settings.announcement_link}>
+            <option value="">Pas de lien</option>
+            <option value="/boutique">La boutique</option>
+            <option value="/boutique?categorie=bouquets">Bouquets du moment</option>
+            <option value="/boutique?categorie=sechees">Fleurs séchées</option>
+            <option value="/boutique?categorie=mariage">Mariage</option>
+            <option value="/creer">Créer mon bouquet</option>
+            <option value="/mariages-evenements#devis">Demande de devis</option>
+          </select>
+        </label>
+      </section>
+
       <section className="grid gap-4 rounded-[24px] border border-ligne bg-white p-6">
         <h2 className="text-xl font-black">L&apos;atelier</h2>
         <label className="field">

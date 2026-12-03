@@ -25,7 +25,7 @@ data.composition_types.forEach((t, i) => {
   sql += `insert into gallery_items (image_url,caption,sort) values (${q(`/photos/${file}.jpg`)},${q(caption)},${i});\n`;
 });
 const s = data.settings;
-sql += `\ninsert into settings (id,pickup_address,pickup_info,phone,contact_email,opening,closures,lead_days_shop,lead_days_custom,premium_flower_cents,about_text) values (1,${q(s.pickup_address)},${q(s.pickup_info)},${q(s.phone)},${q(s.contact_email)},${json(s.opening)},'{}',${s.lead_days_shop},${s.lead_days_custom},${s.premium_flower_cents},${q(s.about_text)}) on conflict (id) do nothing;\n`;
+sql += `\ninsert into settings (id,pickup_address,pickup_info,phone,contact_email,opening,closures,lead_days_shop,lead_days_custom,premium_flower_cents,about_text,announcement,announcement_link) values (1,${q(s.pickup_address)},${q(s.pickup_info)},${q(s.phone)},${q(s.contact_email)},${json(s.opening)},'{}',${s.lead_days_shop},${s.lead_days_custom},${s.premium_flower_cents},${q(s.about_text)},${q(s.announcement ?? '')},${q(s.announcement_link ?? '')}) on conflict (id) do nothing;\n`;
 
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), sql);
 console.log("supabase/seed.sql écrit.");

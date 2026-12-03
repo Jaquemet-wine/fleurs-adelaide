@@ -312,6 +312,8 @@ export async function saveSettings(_prev: FormState, fd: FormData): Promise<Form
     phone: str(fd, "phone", 40),
     contact_email: str(fd, "contact_email", 200),
     about_text: str(fd, "about_text", 4000),
+    announcement: str(fd, "announcement", 160),
+    announcement_link: /^\/[\w\-/#?=&]*$/.test(str(fd, "announcement_link", 200)) ? str(fd, "announcement_link", 200) : "",
     lead_days_shop: Math.max(0, Math.min(30, Number(str(fd, "lead_days_shop", 3)) || 0)),
     lead_days_custom: Math.max(0, Math.min(60, Number(str(fd, "lead_days_custom", 3)) || 0)),
     opening,

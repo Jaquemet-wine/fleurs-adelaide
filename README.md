@@ -35,7 +35,7 @@ npm run dev   # http://localhost:3000
 ## Mise en ligne (≈ 30 min)
 
 1. **Supabase** : créer un projet, puis dans l'éditeur SQL exécuter dans l'ordre
-   `supabase/migrations/001_init.sql`, `supabase/migrations/002_storage.sql`, `supabase/seed.sql`.
+   `supabase/migrations/001_init.sql`, `002_storage.sql`, `003_annonce.sql`, puis `supabase/seed.sql`.
 2. **Compte d'Elisabeth** : Supabase › Authentication › Users › *Add user* (e-mail + mot de passe), et mettre cet e-mail dans `ADMIN_EMAILS`.
 3. **Vercel** : importer le dépôt, renseigner les variables de `.env.example`, déployer.
 4. **Stripe** (paiement carte) : récupérer la clé secrète ; créer un webhook vers `https://<site>/api/stripe/webhook` sur l'événement `checkout.session.completed`, et copier son secret dans `STRIPE_WEBHOOK_SECRET`. Commencer en mode test (`sk_test_…`).

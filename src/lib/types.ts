@@ -62,6 +62,8 @@ export type Settings = {
   lead_days_custom: number;
   premium_flower_cents: number;
   about_text: string;
+  announcement: string;
+  announcement_link: string;
 };
 
 export type OrderStatus = "en_attente_paiement" | "payee" | "a_payer_sur_place" | "prete" | "retiree" | "annulee";

@@ -1259,7 +1259,9 @@
   "lead_days_shop": 1,
   "lead_days_custom": 3,
   "premium_flower_cents": 800,
-  "about_text": "Je suis Elisabeth, fleuriste événementiel en Bretagne. Je compose des bouquets et des décors en fleurs fraîches et séchées pour les mariages, les fêtes et tous les moments qui comptent. Chaque création est faite à la main, sur commande."
+  "about_text": "Je suis Elisabeth, fleuriste événementiel en Bretagne. Je compose des bouquets et des décors en fleurs fraîches et séchées pour les mariages, les fêtes et tous les moments qui comptent. Chaque création est faite à la main, sur commande.",
+  "announcement": "Nouveau : composez votre bouquet en ligne et retirez-le à l'atelier",
+  "announcement_link": "/creer"
  },
  "_photos": "Photos provisoires Pexels (licence Pexels : usage libre, attribution non obligatoire). 'photo' = identifiant Pexels.",
  "gallery": [
